@@ -75,7 +75,7 @@ internal object ServiceUuids {
         DF_SERVICE_UUID -> ServiceNameWithIcon("Direction Finding", R.drawable.baseline_my_location_24)
         GLS_SERVICE_UUID -> ServiceNameWithIcon("Glucose", R.drawable.baseline_water_drop_24)
         HRS_SERVICE_UUID -> ServiceNameWithIcon("Heart Rate", R.drawable.baseline_monitor_heart_24)
-        PRX_SERVICE_UUID -> ServiceNameWithIcon("Proximity", R.drawable.baseline_thermostat_24)
+        PRX_SERVICE_UUID -> ServiceNameWithIcon("Proximity", R.drawable.baseline_prx_24)
         RSCS_SERVICE_UUID -> ServiceNameWithIcon(
             "Running Speed and Cadence",
             R.drawable.baseline_directions_run_24
