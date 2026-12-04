@@ -50,6 +50,10 @@ object LoggerLauncher {
     /**
      * Opens the log session in nRF Logger app, or opens Google Play if the app is not installed.
      *
+     * If the log session is `null` (for example when the app was not granted the `LOG` permission,
+     * as it was installed before nRF Logger), but nRF Logger is installed, the nRF Logger app is
+     * opened without a session.
+     *
      * Use [Logger.newSession] to create a log session and log data to it.
      *
      * @param context the context.
@@ -57,14 +61,22 @@ object LoggerLauncher {
      */
     fun launch(context: Context, logSession: ILogSession?) {
         val sessionUri = logSession?.sessionUri
-        val packageManger = context.packageManager
+        val launchIntent = context.packageManager.getLaunchIntentForPackage(LOGGER_PACKAGE_NAME)
 
-        if (sessionUri != null && packageManger.getLaunchIntentForPackage(LOGGER_PACKAGE_NAME) != null) {
-            open(context, sessionUri)
-        } else try {
-            open(context, Uri.parse(LOGGER_LINK))
-        } catch (e: Exception) {
-            e.printStackTrace() //Google Play not installed
+        when {
+            // nRF Logger is installed and the session is known: show the session.
+            sessionUri != null && launchIntent != null -> open(context, sessionUri)
+            // nRF Logger is installed, but there is no session: open the app.
+            launchIntent != null -> {
+                launchIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                context.startActivity(launchIntent)
+            }
+            // nRF Logger is not installed.
+            else -> try {
+                open(context, Uri.parse(LOGGER_LINK))
+            } catch (e: Exception) {
+                e.printStackTrace() //Google Play not installed
+            }
         }
     }
 
